@@ -19,7 +19,11 @@ interface DashboardMockupProps {
     | "health"
     | "finance"
     | "ecommerce"
-    | "manufacturing";
+    | "manufacturing"
+    | "aibuddy"
+    | "energy"
+    | "scada"
+    | string;
   title?: string;
   badge?: string;
   className?: string;
@@ -435,6 +439,99 @@ function renderMockupBody(type: DashboardMockupProps["type"]) {
                   Extracted 42 invoices with 100% tax match.
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "energy":
+      return (
+        <div className="space-y-3">
+          <div className="grid grid-cols-4 gap-2">
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">Plant Capacity</div>
+              <div className="text-sm font-bold text-(--text-primary)">50.0 MW</div>
+              <div className="text-[9px] text-emerald-500 font-medium">Sindhari Site 1</div>
+            </div>
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">AC Power</div>
+              <div className="text-sm font-bold text-(--text-primary)">32.4 MW</div>
+              <div className="text-[9px] text-emerald-500 font-medium">Peak generation</div>
+            </div>
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">Total Generation</div>
+              <div className="text-sm font-bold text-(--text-primary)">238.6 MWh</div>
+              <div className="text-[9px] text-indigo-500 font-medium">Today&apos;s Yield</div>
+            </div>
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">Performance Ratio</div>
+              <div className="text-sm font-bold text-(--text-primary)">96.8%</div>
+              <div className="text-[9px] text-emerald-500 font-medium">Optimal</div>
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl border border-(--border) bg-(--bg-base)">
+            <div className="flex items-center justify-between text-[11px] mb-2">
+              <span className="font-semibold text-(--text-primary)">Generation vs Forecast Telemetry</span>
+              <div className="flex items-center gap-3 text-[10px]">
+                <span className="flex items-center gap-1 text-emerald-500">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Actual
+                </span>
+                <span className="flex items-center gap-1 text-sky-500">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500" /> Forecast
+                </span>
+              </div>
+            </div>
+            <div className="h-20 w-full pt-2">
+              <svg viewBox="0 0 400 70" className="w-full h-full overflow-visible">
+                <path d="M 0 65 Q 100 65 140 35 Q 200 10 250 35 Q 300 65 400 65" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+                <path d="M 0 65 Q 100 65 145 42 Q 205 18 245 40 Q 300 65 400 65" fill="none" stroke="#22c55e" strokeWidth="2.5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "scada":
+      return (
+        <div className="space-y-3">
+          <div className="grid grid-cols-4 gap-2">
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">Active Inverters</div>
+              <div className="text-sm font-bold text-(--text-primary)">16 / 16</div>
+              <div className="text-[9px] text-emerald-500 font-medium">All Online</div>
+            </div>
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">AC Output</div>
+              <div className="text-sm font-bold text-(--text-primary)">32.4 MW</div>
+              <div className="text-[9px] text-emerald-500 font-medium">Grid Synchronized</div>
+            </div>
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">Daily Energy</div>
+              <div className="text-sm font-bold text-(--text-primary)">238.6 MWh</div>
+              <div className="text-[9px] text-indigo-500 font-medium">BESS Buffered</div>
+            </div>
+            <div className="p-2.5 rounded-xl border border-(--border) bg-(--bg-base)">
+              <div className="text-[10px] text-(--text-secondary)">Fleet PR</div>
+              <div className="text-sm font-bold text-(--text-primary)">96.8%</div>
+              <div className="text-[9px] text-emerald-500 font-medium">Above Benchmark</div>
+            </div>
+          </div>
+          <div className="p-3.5 rounded-xl border border-(--border) bg-(--bg-base)">
+            <div className="flex items-center justify-between text-[11px] mb-2">
+              <span className="font-semibold text-(--text-primary)">Inverter String Generation Profile (MW)</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 font-medium">Live Telemetry</span>
+            </div>
+            <div className="h-20 w-full pt-2">
+              <svg viewBox="0 0 400 70" className="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="scadaArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#a855f7" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#6b21a8" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <path d="M 0 65 Q 120 65 160 38 Q 200 12 240 30 Q 280 65 400 65 Z" fill="url(#scadaArea)" />
+                <path d="M 0 65 Q 120 65 160 38 Q 200 12 240 30 Q 280 65 400 65" fill="none" stroke="#a855f7" strokeWidth="2.5" />
+              </svg>
             </div>
           </div>
         </div>

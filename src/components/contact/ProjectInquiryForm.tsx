@@ -58,258 +58,194 @@ export function ProjectInquiryForm() {
       if (err instanceof Error) {
         setErrorMessage(err.message);
       } else {
-        setErrorMessage("Something went wrong. Please try again or reach out via email.");
+        setErrorMessage("An unexpected error occurred. Please try WhatsApp or direct email.");
       }
     }
   };
 
-  if (submissionStatus === "success") {
-    return (
-      <div className="p-8 sm:p-10 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 text-center space-y-4 animate-in fade-in zoom-in-95 duration-300">
-        <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8" />
-        </div>
-        <h3 className="text-xl sm:text-2xl font-bold text-(--text-primary)">
-          Inquiry Successfully Received!
-        </h3>
-        <p className="text-sm sm:text-base text-(--text-secondary) max-w-md mx-auto leading-relaxed">
-          Thank you for sharing your project vision. Ravsaheb will personally review your
-          requirements and get in touch within 24 hours.
-        </p>
-        <div className="pt-4">
-          <Button
-            variant="outline"
-            size="md"
-            onClick={() => setSubmissionStatus("idle")}
-          >
-            Submit Another Inquiry
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="p-6 sm:p-8 rounded-2xl border border-(--border) bg-(--bg-surface) shadow-(--card-shadow) space-y-5"
-      noValidate
-    >
-      <div className="flex items-center justify-between pb-2 border-b border-(--border)">
-        <div>
-          <h3 className="text-lg font-bold text-(--text-primary)">
-            Project Inquiry Form
-          </h3>
-          <p className="text-xs text-(--text-secondary)">
-            Tell me about your business goals and technical specifications.
-          </p>
+    <div className="rounded-3xl border border-white/90 dark:border-white/10 bg-white/75 dark:bg-slate-900/70 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_10px_30px_-5px_rgba(15,23,42,0.04)]">
+      <div className="mb-6">
+        <div className="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-bold mb-1">
+          ✦ PROJECT INQUIRY
         </div>
-        <div className="hidden sm:flex items-center gap-1 text-[11px] font-mono text-(--accent) font-medium">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Prompt Response</span>
-        </div>
+        <h3 className="text-xl font-extrabold text-[#0a0f1d] dark:text-white">
+          Send a Message
+        </h3>
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Fill out your project details below and I will get back to you within 24 hours.
+        </p>
       </div>
 
-      {/* Honeypot anti-spam field */}
-      <input
-        type="text"
-        {...register("botCheck")}
-        tabIndex={-1}
-        autoComplete="off"
-        className="hidden"
-        aria-hidden="true"
-      />
-
-      {/* Row 1: Name and Company */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Full Name <span className="text-rose-500">*</span>
-          </label>
-          <input
-            type="text"
-            placeholder="John Doe"
-            {...register("fullName")}
-            className={`w-full px-3.5 py-2.5 rounded-lg border text-sm bg-(--bg-base) text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:ring-2 focus:ring-(--accent) ${
-              errors.fullName ? "border-rose-500" : "border-(--border)"
-            }`}
-          />
-          {errors.fullName && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3 h-3" />
-              {errors.fullName.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Company / Business Name <span className="text-rose-500">*</span>
-          </label>
-          <input
-            type="text"
-            placeholder="Acme Enterprises"
-            {...register("companyName")}
-            className={`w-full px-3.5 py-2.5 rounded-lg border text-sm bg-(--bg-base) text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:ring-2 focus:ring-(--accent) ${
-              errors.companyName ? "border-rose-500" : "border-(--border)"
-            }`}
-          />
-          {errors.companyName && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3 h-3" />
-              {errors.companyName.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Row 2: Email and Phone */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Email Address <span className="text-rose-500">*</span>
-          </label>
-          <input
-            type="email"
-            placeholder="john@company.com"
-            {...register("email")}
-            className={`w-full px-3.5 py-2.5 rounded-lg border text-sm bg-(--bg-base) text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:ring-2 focus:ring-(--accent) ${
-              errors.email ? "border-rose-500" : "border-(--border)"
-            }`}
-          />
-          {errors.email && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3 h-3" />
-              {errors.email.message}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Phone / WhatsApp <span className="text-(--text-muted) font-normal">(Optional)</span>
-          </label>
-          <input
-            type="tel"
-            placeholder="+91 98765 43210"
-            {...register("phone")}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-(--border) text-sm bg-(--bg-base) text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:ring-2 focus:ring-(--accent)"
-          />
-          {errors.phone && (
-            <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-              <AlertCircle className="w-3 h-3" />
-              {errors.phone.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Row 3: Project Category, Budget & Timeline */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Project Category <span className="text-rose-500">*</span>
-          </label>
-          <select
-            {...register("projectCategory")}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-(--border) text-sm bg-(--bg-base) text-(--text-primary) focus:outline-none focus:ring-2 focus:ring-(--accent)"
-          >
-            {projectInquiryCategories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Budget Range <span className="text-rose-500">*</span>
-          </label>
-          <select
-            {...register("budget")}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-(--border) text-sm bg-(--bg-base) text-(--text-primary) focus:outline-none focus:ring-2 focus:ring-(--accent)"
-          >
-            {budgetRanges.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-            Expected Timeline <span className="text-rose-500">*</span>
-          </label>
-          <select
-            {...register("timeline")}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-(--border) text-sm bg-(--bg-base) text-(--text-primary) focus:outline-none focus:ring-2 focus:ring-(--accent)"
-          >
-            {timelineOptions.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Description */}
-      <div>
-        <label className="block text-xs font-semibold text-(--text-primary) mb-1.5">
-          Project Description & Requirements <span className="text-rose-500">*</span>
-        </label>
-        <textarea
-          rows={4}
-          placeholder="Describe what you want to build, existing business challenges, desired integrations, or specific deadlines..."
-          {...register("description")}
-          className={`w-full px-3.5 py-2.5 rounded-lg border text-sm bg-(--bg-base) text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:ring-2 focus:ring-(--accent) resize-y ${
-            errors.description ? "border-rose-500" : "border-(--border)"
-          }`}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        {/* Anti-spam honeypot */}
+        <input
+          type="text"
+          {...register("botCheck")}
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
         />
-        {errors.description && (
-          <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
-            <AlertCircle className="w-3 h-3" />
-            {errors.description.message}
-          </p>
-        )}
-      </div>
 
-      {/* Error Feedback Message if Submission Failed */}
-      {submissionStatus === "error" && (
-        <div className="p-3.5 rounded-lg border border-rose-500/20 bg-rose-500/10 text-xs text-rose-600 dark:text-rose-400 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{errorMessage}</span>
+        {/* Row 1: Name & Email */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+              Your Name <span className="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Rahul Sharma"
+              {...register("fullName")}
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white placeholder:text-slate-400 ${
+                errors.fullName ? "border-rose-500" : ""
+              }`}
+            />
+            {errors.fullName && (
+              <p className="text-[11px] text-rose-500">{errors.fullName.message}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+              Work Email <span className="text-rose-500">*</span>
+            </label>
+            <input
+              type="email"
+              placeholder="rahul@company.com"
+              {...register("email")}
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white placeholder:text-slate-400 ${
+                errors.email ? "border-rose-500" : ""
+              }`}
+            />
+            {errors.email && (
+              <p className="text-[11px] text-rose-500">{errors.email.message}</p>
+            )}
+          </div>
         </div>
-      )}
 
-      {/* Submit Button */}
-      <div className="pt-2">
+        {/* Row 2: Phone & Company */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+              Phone / WhatsApp
+            </label>
+            <input
+              type="tel"
+              placeholder="+91 98765 43210"
+              {...register("phone")}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white placeholder:text-slate-400"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+              Company / Organization
+            </label>
+            <input
+              type="text"
+              placeholder="Acme Corp"
+              {...register("companyName")}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white placeholder:text-slate-400"
+            />
+          </div>
+        </div>
+
+        {/* Row 3: Category & Budget */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+              Project Domain
+            </label>
+            <select
+              {...register("projectCategory")}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white cursor-pointer"
+            >
+              {projectInquiryCategories.map((cat) => (
+                <option key={cat} value={cat} className="dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+              Expected Budget
+            </label>
+            <select
+              {...register("budget")}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white cursor-pointer"
+            >
+              {budgetRanges.map((b) => (
+                <option key={b} value={b} className="dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+                  {b}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Message / Project Description */}
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-[#0a0f1d] dark:text-slate-200">
+            Project Description <span className="text-rose-500">*</span>
+          </label>
+          <textarea
+            rows={4}
+            placeholder="Tell me about your product requirements, user workflows, current pain points, and target launch timeline..."
+            {...register("description")}
+            className={`w-full px-3.5 py-2.5 rounded-xl text-xs glass-input text-[#0a0f1d] dark:text-white placeholder:text-slate-400 resize-none ${
+              errors.description ? "border-rose-500" : ""
+            }`}
+          />
+          {errors.description && (
+            <p className="text-[11px] text-rose-500">{errors.description.message}</p>
+          )}
+        </div>
+
+        {/* Feedback states */}
+        {submissionStatus === "success" && (
+          <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 flex items-start gap-2.5 text-xs text-emerald-700 dark:text-emerald-300">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-bold">Inquiry Sent Successfully!</span>
+              <p className="mt-0.5">Thank you. I have received your message and will review it promptly.</p>
+            </div>
+          </div>
+        )}
+
+        {submissionStatus === "error" && (
+          <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50 flex items-start gap-2.5 text-xs text-rose-700 dark:text-rose-300">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-bold">Submission failed.</span>
+              <p className="mt-0.5">{errorMessage}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Submit Button */}
         <Button
           type="submit"
           variant="primary"
-          size="lg"
+          size="md"
           disabled={submissionStatus === "submitting"}
-          className="w-full shadow-lg shadow-blue-500/20"
+          className="w-full justify-center gap-2 shadow-md cursor-pointer"
         >
           {submissionStatus === "submitting" ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin mr-2" />
-              <span>Submitting Your Inquiry...</span>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>Transmitting Inquiry...</span>
             </>
           ) : (
             <>
-              <span>Send Project Inquiry</span>
-              <Send className="w-4 h-4 ml-2" />
+              <span>Send Message</span>
+              <Send className="w-3.5 h-3.5" />
             </>
           )}
         </Button>
-      </div>
-
-      <p className="text-center text-[11px] text-(--text-muted)">
-        Your information is kept strictly confidential. No spam or unsolicited marketing.
-      </p>
-    </form>
+      </form>
+    </div>
   );
 }

@@ -3,12 +3,15 @@ export interface NavItem {
   href: string;
 }
 
-// User specified: Keep just Business Solutions, Services, and Contact in navbar (+ Resume tab)
+// Modern navigation items covering key sections and routes (matching Reference 1)
 export const navItems: NavItem[] = [
-  { title: "Business Solutions", href: "/business-solutions" },
-  { title: "Services", href: "/services" },
-  { title: "Contact", href: "/contact" },
-  { title: "Resume", href: "/resume" },
+  { title: "Home", href: "/" },
+  { title: "About", href: "/#about" },
+  { title: "Services", href: "/#services" },
+  { title: "Projects", href: "/#projects" },
+  { title: "Process", href: "/#process" },
+  { title: "Testimonials", href: "/#testimonials" },
+  { title: "Contact", href: "/#contact" },
 ];
 
 // Full site directory for footer navigation sitemap

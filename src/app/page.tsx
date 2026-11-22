@@ -1,28 +1,22 @@
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { BusinessSolutionsSection } from "@/components/sections/BusinessSolutionsSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WorkflowSection } from "@/components/sections/WorkflowSection";
-import { WhyWorkWithMeSection } from "@/components/sections/WhyWorkWithMeSection";
-import { AchievementsSection } from "@/components/sections/AchievementsSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col min-h-screen">
       <HeroSection />
       <AboutSection />
-      <ExperienceSection />
+      <ServicesSection />
       <SkillsSection />
       <ProjectsSection />
-      <BusinessSolutionsSection />
-      <ServicesSection />
       <WorkflowSection />
-      <WhyWorkWithMeSection />
-      <AchievementsSection />
+      <TestimonialsSection />
       <ContactSection />
     </div>
   );

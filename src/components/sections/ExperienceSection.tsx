@@ -6,253 +6,141 @@ import { motion, AnimatePresence } from "framer-motion";
 import { experienceData } from "@/data/experience";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollSection } from "@/components/ui/ScrollSection";
-import {
-  AnimatedReveal,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/ui/AnimatedReveal";
-import { Card } from "@/components/ui/Card";
+import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { Badge } from "@/components/ui/Badge";
 import {
   Palette,
   Code2,
   CheckCircle2,
   ArrowRight,
+  Briefcase,
+  Layers,
 } from "lucide-react";
 
 export function ExperienceSection() {
   const [activeTab, setActiveTab] = useState<"ALL" | "UIUX" | "DEV">("ALL");
 
-  const uiuxItems = experienceData.filter((i) => i.category === "UI/UX Design");
-  const devItems = experienceData.filter(
-    (i) => i.category === "Software Development"
-  );
+  const filteredItems =
+    activeTab === "ALL"
+      ? experienceData
+      : activeTab === "UIUX"
+      ? experienceData.filter((i) => i.category === "UI/UX Design")
+      : experienceData.filter((i) => i.category === "Software Development");
 
   const tabs = [
-    { id: "ALL" as const, label: "All Capabilities", icon: null },
-    { id: "UIUX" as const, label: "UI/UX Design Experience", icon: "palette" },
-    {
-      id: "DEV" as const,
-      label: "Software Development Experience",
-      icon: "code",
-    },
+    { id: "ALL" as const, label: "All Experience", count: experienceData.length },
+    { id: "UIUX" as const, label: "UI/UX Design Practice", count: 2 },
+    { id: "DEV" as const, label: "Software Engineering", count: 2 },
   ];
 
   return (
     <ScrollSection surface="surface" prevSurface="base" accent="indigo">
-      <SectionHeading
-        badge="Experience"
-        title="Professional Experience"
-        subtitle="Hands-on full-stack development, UI/UX architecture, and modern web technologies."
-      />
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 sm:mb-10">
+        <SectionHeading
+          badge="Experience"
+          title="Professional Practice & Expertise"
+          subtitle="Applied engineering, product design architecture, and enterprise software execution."
+          className="mb-0 md:mb-0"
+        />
 
-      {/* Category Selector Tabs with Framer Motion layoutId sliding pill */}
-      <AnimatedReveal direction="up" delay={0.05}>
-        <div className="flex items-center gap-2 mb-10 overflow-x-auto pb-2">
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                  isActive
-                    ? "text-white"
-                    : "bg-(--bg-elevated) text-(--text-secondary) border border-(--border) hover:text-(--text-primary)"
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="experience-tab-pill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-lg bg-(--accent) shadow-sm -z-0"
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-1.5">
-                  {tab.icon === "palette" && <Palette className="w-3.5 h-3.5" />}
-                  {tab.icon === "code" && <Code2 className="w-3.5 h-3.5" />}
-                  <span>{tab.label}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </AnimatedReveal>
-
-      {/* Dual Category Display with AnimatePresence */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-12"
-        >
-          {/* Section A: UI/UX Design */}
-          {(activeTab === "ALL" || activeTab === "UIUX") && (
-            <div className="space-y-6">
-              <AnimatedReveal direction="up">
-                <div className="flex items-center gap-2.5 pb-3 border-b border-(--border)">
-                  <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
-                    <Palette className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-(--text-primary)">
-                      UI/UX Design Architecture
-                    </h3>
-                    <p className="text-xs text-(--text-secondary)">
-                      User research, journey mapping, wireframing, design tokens, and interactive Figma prototypes
-                    </p>
-                  </div>
-                </div>
-              </AnimatedReveal>
-
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {uiuxItems.map((item) => (
-                  <StaggerItem key={item.id}>
-                    <Card hoverEffect className="p-6 space-y-4 h-full">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h4 className="text-base font-bold text-(--text-primary)">
-                            {item.title}
-                          </h4>
-                          <div className="text-xs font-semibold text-(--accent) mt-0.5">
-                            {item.role}
-                          </div>
-                        </div>
-                        <Badge variant="accent" size="sm">
-                          {item.period}
-                        </Badge>
-                      </div>
-
-                      <p className="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
-                        {item.description}
-                      </p>
-
-                      <div className="space-y-1.5 pt-2">
-                        <div className="text-[11px] font-mono uppercase text-(--text-muted) font-semibold">
-                          Core Methodologies
-                        </div>
-                        <ul className="space-y-1">
-                          {item.focusAreas.slice(0, 4).map((area, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-2 text-xs text-(--text-secondary)"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
-                              <span>{area}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-(--border)">
-                        {item.technologies.map((t, i) => (
-                          <span
-                            key={i}
-                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-(--bg-elevated) text-(--text-secondary) border border-(--border)"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </Card>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </div>
-          )}
-
-          {/* Section B: Software Development */}
-          {(activeTab === "ALL" || activeTab === "DEV") && (
-            <div className="space-y-6">
-              <AnimatedReveal direction="up">
-                <div className="flex items-center gap-2.5 pb-3 border-b border-(--border)">
-                  <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                    <Code2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-(--text-primary)">
-                      Software Development & Systems Engineering
-                    </h3>
-                    <p className="text-xs text-(--text-secondary)">
-                      Next.js App Router, React, TypeScript, Node.js, Express, REST APIs, RBAC, and databases
-                    </p>
-                  </div>
-                </div>
-              </AnimatedReveal>
-
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {devItems.map((item) => (
-                  <StaggerItem key={item.id}>
-                    <Card hoverEffect className="p-6 space-y-4 h-full">
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h4 className="text-base font-bold text-(--text-primary)">
-                            {item.title}
-                          </h4>
-                          <div className="text-xs font-semibold text-(--accent) mt-0.5">
-                            {item.role}
-                          </div>
-                        </div>
-                        <Badge variant="accent" size="sm">
-                          {item.period}
-                        </Badge>
-                      </div>
-
-                      <p className="text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
-                        {item.description}
-                      </p>
-
-                      <div className="space-y-1.5 pt-2">
-                        <div className="text-[11px] font-mono uppercase text-(--text-muted) font-semibold">
-                          Technical Implementations
-                        </div>
-                        <ul className="space-y-1">
-                          {item.focusAreas.slice(0, 4).map((area, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-2 text-xs text-(--text-secondary)"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 shrink-0 mt-0.5" />
-                              <span>{area}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-(--border)">
-                        {item.technologies.map((t, i) => (
-                          <span
-                            key={i}
-                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-(--bg-elevated) text-(--text-secondary) border border-(--border)"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </Card>
-                  </StaggerItem>
-                ))}
-              </StaggerContainer>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-
-      <AnimatedReveal direction="up" delay={0.1}>
-        <div className="mt-12 text-center">
+        <AnimatedReveal direction="left" delay={0.1}>
           <Link
             href="/experience"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--accent) hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700"
           >
-            <span>View Detailed Experience & Technical Timelines</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Complete Experience Details</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
-        </div>
-      </AnimatedReveal>
+        </AnimatedReveal>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 scrollbar-none">
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                isActive
+                  ? "bg-[#0a0f1d] text-white dark:bg-white dark:text-[#0a0f1d] shadow-xs"
+                  : "bg-white/70 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:bg-white"
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-white/20 dark:bg-black/20" : "bg-slate-200 dark:bg-slate-700"}`}>
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Experience Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <AnimatePresence mode="popLayout">
+          {filteredItems.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              layout
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35 }}
+              className="rounded-3xl border border-white/90 dark:border-white/10 bg-white/75 dark:bg-slate-900/70 backdrop-blur-2xl p-6 sm:p-7 shadow-[0_10px_30px_-5px_rgba(15,23,42,0.04)] flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <Badge variant="glass" size="sm" className="font-mono text-indigo-600 dark:text-indigo-400">
+                    {item.category}
+                  </Badge>
+                  <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
+                    {item.period}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-[#0a0f1d] dark:text-white mb-1">
+                  {item.title}
+                </h3>
+                <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3">
+                  {item.role} • {item.organization}
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                  {item.description}
+                </p>
+
+                {/* Focus Areas */}
+                <div className="space-y-1.5 pt-3 border-t border-slate-200/60 dark:border-slate-800">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
+                    Key Competencies
+                  </div>
+                  {item.focusAreas.slice(0, 3).map((area, i) => (
+                    <div key={i} className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
+                      <span>{area}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Technologies Pill list */}
+              <div className="mt-5 pt-4 border-t border-slate-200/60 dark:border-slate-800 flex flex-wrap gap-1.5">
+                {item.technologies.map((tech, i) => (
+                  <span
+                    key={i}
+                    className="px-2.5 py-0.5 rounded-full text-[11px] bg-white/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60 shadow-2xs"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </ScrollSection>
   );
 }

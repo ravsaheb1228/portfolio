@@ -4,11 +4,12 @@ export const projectsData: Project[] = [
   {
     id: "proj-ai-platform",
     slug: "ai-powered-application-platform",
-    title: "AI-Powered Application Platform",
-    category: "Artificial Intelligence & SaaS",
+    title: "AI Buddy Platform",
+    category: "AI / Productivity",
+    categoryBadge: "AI / Productivity",
     status: "Completed",
     shortDescription:
-      "Full-stack AI SaaS integrating Chat with PDF, Resume Builder, YouTube Video Summarizer, code generation, and multi-modal text-to-image/video/audio tools.",
+      "An all-in-one AI platform to chat, generate code, create images, videos, and audio, and summarize PDFs and YouTube videos.",
     overview:
       "A comprehensive, production-deployed full-stack AI platform combining frontier generative AI capabilities into an intuitive SaaS suite. It features interactive Chat with PDF, an intelligent Resume Builder, YouTube Video Summarization, and multimodal media generation.",
     businessProblem:
@@ -25,12 +26,11 @@ export const projectsData: Project[] = [
       "Optimized deployment on Vercel for scalable cloud hosting",
     ],
     techStack: [
-      { name: "Next.js", role: "Frontend application & App Router" },
-      { name: "React", role: "Component UI architecture" },
-      { name: "TypeScript", role: "End-to-end type safety" },
+      { name: "React.js", role: "Frontend UI architecture" },
+      { name: "Node.js", role: "Backend runtime & streaming APIs" },
+      { name: "MongoDB", role: "Document store & conversation memory" },
+      { name: "Next.js", role: "Full-stack framework & App Router" },
       { name: "Python", role: "AI inference and API services" },
-      { name: "Tailwind CSS", role: "Responsive styling & dark/light theme" },
-      { name: "MongoDB", role: "Document storage and prompt histories" },
     ],
     architectureOverview:
       "Modern full-stack architecture leveraging Next.js on Vercel for instant edge delivery paired with high-performance Python backend endpoints for compute-heavy AI tasks and document parsing.",
@@ -43,7 +43,91 @@ export const projectsData: Project[] = [
       "Built the Python backend microservices and integrated MongoDB for persistent storage.",
       "Deployed and configured continuous delivery pipelines on Vercel.",
     ],
-    mockupType: "dashboard",
+    mockupType: "aibuddy",
+  },
+  {
+    id: "proj-renewalytics",
+    slug: "renewalytics-forecasting-dashboard",
+    title: "Renewalytics – Forecasting Dashboard",
+    category: "Energy / Forecasting",
+    categoryBadge: "Energy / Forecasting",
+    status: "Completed",
+    shortDescription:
+      "A forecasting and scheduling platform for renewable plants, with revision tracking, SCADA integration, and automated punching workflows.",
+    overview:
+      "An enterprise forecasting and scheduling platform engineered for utility-scale solar and wind plants. Integrates continuous telemetry and weather feeds to compute hourly generation forecasts, monitor revision logs, track automated punching with load dispatch centers, and calculate deviation penalties (DSM).",
+    businessProblem:
+      "Renewable power producers face severe regulatory deviation settlement penalties and grid curtails due to inaccurate intermittent generation forecasts and manual scheduling workflows.",
+    proposedSolution:
+      "A centralized real-time forecasting operations dashboard providing day-ahead and intra-day generation projections, SCADA telemetry comparison, and automated regulatory schedule punching.",
+    keyFeatures: [
+      "Day-ahead and intra-day generation forecasting engine",
+      "Automated schedule punching with State and Regional Load Dispatch Centers",
+      "SCADA real-time telemetry ingestion and generation vs. forecast tracking",
+      "Plant capacity and performance ratio (PR) monitoring across multi-site fleets",
+      "Revision tracking logs and deviation penalty (DSM) estimations",
+    ],
+    techStack: [
+      { name: "Next.js", role: "Frontend UI & operational dashboard" },
+      { name: "Express.js", role: "High-throughput API & ingestion layer" },
+      { name: "PostgreSQL", role: "Time-series plant generation records" },
+      { name: "Docker", role: "Containerized deployment & services" },
+      { name: "Redis", role: "Real-time cache & message broker" },
+    ],
+    architectureOverview:
+      "Microservices architecture utilizing Next.js for high-density plant telemetry dashboards, Express.js microservices for rapid SCADA stream processing, and PostgreSQL with Redis for time-series forecasting metrics.",
+    developmentChallenges: [
+      "Processing massive volumes of SCADA telemetry updates with sub-second dashboard refreshes.",
+      "Automating multi-step schedule punching workflows compliant with stringent power grid regulations.",
+    ],
+    myContribution: [
+      "Designed the complete forecasting UI/UX architecture and dashboard visual hierarchy in Figma.",
+      "Implemented responsive Next.js frontend with live telemetry graphs and multi-plant navigation.",
+      "Architected the Express.js APIs for schedule revision submission and SCADA metric aggregation.",
+    ],
+    mockupType: "energy",
+  },
+  {
+    id: "proj-realsync",
+    slug: "realsync-plant-monitoring",
+    title: "RealSync – Plant Monitoring",
+    category: "SCADA / Monitoring",
+    categoryBadge: "SCADA / Monitoring",
+    status: "Completed",
+    shortDescription:
+      "A real-time plant monitoring platform with SCADA integration, telemetry visualization, device status, and data freshness alerts.",
+    overview:
+      "A mission-critical Industrial IoT and SCADA monitoring platform for utility solar and Battery Energy Storage Systems (BESS). Tracks real-time telemetry from thousands of inverters, transformers, string combiner boxes, and weather stations with sub-second alert dispatch.",
+    businessProblem:
+      "Field engineering teams and remote asset managers suffer from delayed fault detection, dispersed device health logs, and lack of live telemetry sync during critical inverter trip events.",
+    proposedSolution:
+      "A sub-second real-time plant telemetry console delivering live inverter string health, active power curves, automated data freshness indicators, and multi-device telemetry synchronization.",
+    keyFeatures: [
+      "Live SCADA telemetry dashboard for Solar + BESS installations",
+      "Real-time device status and inverter grid synchronization monitoring",
+      "High-frequency time-series telemetry curve visualization (AC Power, Generation MWh, PR)",
+      "Data freshness heartbeat monitor and automated downtime alerts",
+      "Industrial protocol connectivity with Modbus TCP/IP and MQTT",
+    ],
+    techStack: [
+      { name: "Next.js", role: "High-performance operational dashboard" },
+      { name: "Prisma", role: "Type-safe database ORM and relations" },
+      { name: "Docker", role: "Microservice containerization" },
+      { name: "TypeScript", role: "End-to-end type safety" },
+      { name: "Tailwind CSS", role: "Modern telemetry theme & responsive layout" },
+    ],
+    architectureOverview:
+      "Edge-to-cloud telemetry architecture collecting Modbus/MQTT sensor feeds from field inverters, storing telemetry snapshots, and streaming updates via WebSockets to a Next.js operational dashboard.",
+    developmentChallenges: [
+      "Maintaining zero UI lag while rendering dozens of concurrent real-time inverter power curves.",
+      "Designing intuitive visual indicators for stale telemetry data and communication disconnects.",
+    ],
+    myContribution: [
+      "Crafted the entire design system and interactive telemetry dashboard components.",
+      "Engineered the Next.js frontend with smooth SVG power curves and device status grids.",
+      "Configured Docker container deployment pipelines and optimized WebSocket client performance.",
+    ],
+    mockupType: "scada",
   },
   {
     id: "proj-web3-crowdfunding",

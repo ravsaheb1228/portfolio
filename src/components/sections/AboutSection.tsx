@@ -1,164 +1,78 @@
+"use client";
+
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { personalData } from "@/data/personal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollSection } from "@/components/ui/ScrollSection";
-import {
-  AnimatedReveal,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/ui/AnimatedReveal";
-import { Button } from "@/components/ui/Button";
-import {
-  Download,
-  GraduationCap,
-  ArrowRight,
-  ShieldCheck,
-} from "lucide-react";
-import { WhatsApp } from "@/components/ui/Icons";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+
+const STATS = [
+  { value: "3+", label: "Years Experience" },
+  { value: "15+", label: "Projects Completed" },
+  { value: "100%", label: "Happy Clients" },
+];
 
 export function AboutSection() {
   return (
-    <ScrollSection surface="base" prevSurface="base" accent="blue">
-      <SectionHeading
-        badge="About"
-        title="About Me"
-        subtitle="Computer Science professional focused on modern full-stack development and intuitive UI/UX design."
-      />
+    <section id="about" className="py-12 sm:py-16 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Sleek White Card Container matching Reference Image */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-[32px] border border-[#E9DDFB] dark:border-purple-400/20 bg-white/95 dark:bg-[#120a24]/85 backdrop-blur-2xl p-7 sm:p-11 shadow-[0_12px_45px_rgba(139,0,245,0.06)] dark:shadow-[0_16px_40px_-8px_rgba(0,0,0,0.6)]"
+        >
+          {/* Label Tag */}
+          <div className="text-xs font-bold tracking-[2px] text-[#8B00F5] dark:text-[#c084fc] uppercase mb-3">
+            ABOUT ME
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Column: Portrait & Credentials Box */}
-        <AnimatedReveal direction="right" className="lg:col-span-5 space-y-6">
-          <div className="relative rounded-2xl border border-(--border-strong) bg-linear-to-b from-(--bg-elevated) to-(--bg-surface) p-6 sm:p-8 overflow-hidden shadow-(--card-shadow)">
-            {/* Profile Photo Visual */}
-            <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full p-1 bg-linear-to-tr from-blue-600 via-indigo-600 to-cyan-400 shadow-lg shadow-indigo-500/20">
-              <Image
-                src={personalData.avatar}
-                alt={personalData.name}
-                width={176}
-                height={176}
-                className="w-full h-full rounded-full object-cover border-2 border-(--bg-surface)"
-                priority
-              />
-              <span className="absolute bottom-1 right-2 w-5 h-5 rounded-full bg-emerald-500 border-2 border-(--bg-surface) shadow-md" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Column: Heading & 3 Stat Blocks */}
+            <div className="lg:col-span-6 space-y-6">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111126] dark:text-white tracking-tight leading-tight">
+                Designing with Empathy<br />
+                Building with <span className="text-[#8B00F5] dark:text-[#c084fc]">Purpose</span>
+              </h2>
+
+              {/* 3 Stat Boxes in Row */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
+                {STATS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="p-3.5 sm:p-4 rounded-2xl bg-[#FAF8FF] dark:bg-[#180e30]/80 border border-[#E9DDFB] dark:border-purple-400/20 shadow-xs text-center hover:-translate-y-1 hover:shadow-md hover:border-[#8B00F5]/40 transition-all duration-300"
+                  >
+                    <div className="text-xl sm:text-2xl font-black text-[#8B00F5] dark:text-purple-300 tracking-tight">
+                      {stat.value}
+                    </div>
+                    <div className="text-[11px] font-semibold text-[#45445A] dark:text-purple-200/70 mt-1 leading-tight">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Bio summary in card */}
-            <div className="text-center mt-6 space-y-2">
-              <h3 className="text-xl font-bold text-(--text-primary)">
-                {personalData.name}
-              </h3>
-              <p className="text-xs font-mono uppercase tracking-wider text-(--accent) font-medium">
-                {personalData.title}
+            {/* Right Column: Concise Bio & Action Button */}
+            <div className="lg:col-span-6 space-y-5 lg:pl-6 lg:border-l border-[#E9DDFB] dark:border-purple-500/20">
+              <p className="text-sm sm:text-base text-[#45445A] dark:text-purple-100/80 leading-relaxed">
+                I&apos;m a digital product designer with 3+ years of experience turning complex problems into simple, intuitive and engaging experiences. I believe in user-centered design, clean aesthetics and thoughtful details.
               </p>
-              <p className="text-xs text-(--text-secondary)">
-                {personalData.location}
-              </p>
-            </div>
 
-            {/* Quick credential facts */}
-            <div className="mt-6 pt-6 border-t border-(--border) space-y-3">
-              <div className="flex items-center gap-3 text-xs text-(--text-secondary)">
-                <GraduationCap className="w-4 h-4 text-blue-500 shrink-0" />
-                <span>M.Sc. Computer Science • Patkar Varde College</span>
+              <div>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#180e30] text-[#111126] dark:text-purple-100 hover:text-[#8B00F5] dark:hover:text-[#c084fc] border border-[#E9DDFB] dark:border-purple-400/30 hover:border-[#8B00F5] text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer"
+                >
+                  <span>More About Me</span>
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.2] text-[#8B00F5] dark:text-[#c084fc]" />
+                </Link>
               </div>
-              <div className="flex items-center gap-3 text-xs text-(--text-secondary)">
-                <GraduationCap className="w-4 h-4 text-indigo-500 shrink-0" />
-                <span>B.Sc. Computer Science • Patkar Varde College</span>
-              </div>
-              <div className="flex items-center gap-3 text-xs text-(--text-secondary)">
-                <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span>Udemy Web Development Certified (Aug 2024)</span>
-              </div>
-              <div className="flex items-center gap-3 text-xs text-(--text-secondary)">
-                <ShieldCheck className="w-4 h-4 text-cyan-500 shrink-0" />
-                <span>IIT Bombay JavaScript Certified (Score: 75%)</span>
-              </div>
-            </div>
-
-            <div className="mt-6 pt-4 flex flex-col sm:flex-row gap-3">
-              <Button
-                href={personalData.contact.whatsapp}
-                external
-                variant="primary"
-                size="sm"
-                className="w-full gap-2 bg-emerald-600 hover:bg-emerald-500"
-              >
-                <WhatsApp className="w-3.5 h-3.5" />
-                <span>WhatsApp Chat</span>
-              </Button>
-              <Button
-                href={personalData.resume.viewUrl}
-                external
-                variant="outline"
-                size="sm"
-                className="w-full gap-2"
-              >
-                <Download className="w-3.5 h-3.5 text-(--accent)" />
-                <span>Resume</span>
-              </Button>
             </div>
           </div>
-        </AnimatedReveal>
-
-        {/* Right Column: Narrative & Pillars */}
-        <div className="lg:col-span-7 space-y-6">
-          <AnimatedReveal direction="left" delay={0.08}>
-            <div className="p-6 rounded-2xl border border-(--border) bg-(--bg-surface) space-y-4">
-              <h3 className="text-lg font-bold text-(--text-primary)">
-                About Ravsaheb Khairnar
-              </h3>
-              <p className="text-base text-(--text-secondary) leading-relaxed">
-                {personalData.professionalSummary}
-              </p>
-              <p className="text-sm text-(--text-secondary) leading-relaxed">
-                Having earned both my Bachelor&apos;s and Master&apos;s degrees in Computer
-                Science from Patkar Varde College (University of Mumbai), I treat software
-                development as an engineering discipline rooted in system reliability, clean
-                architecture, and tangible business value.
-              </p>
-              <p className="text-sm text-(--text-secondary) leading-relaxed">
-                Rather than treating UI design and backend coding as disconnected silos, I
-                unify both worlds—designing user journeys that eliminate friction, and writing
-                type-safe, scalable code that makes those designs performant in production.
-              </p>
-            </div>
-          </AnimatedReveal>
-
-          {/* Three Pillars */}
-          <StaggerContainer
-            staggerDelay={0.09}
-            delayChildren={0.12}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4"
-          >
-            {personalData.aboutPoints.map((pt, idx) => (
-              <StaggerItem key={idx}>
-                <div className="h-full p-4 rounded-xl border border-(--border) bg-(--bg-elevated) space-y-1.5 hover:border-indigo-500/35 transition-colors">
-                  <div className="text-xs font-bold text-(--text-primary)">
-                    {pt.title}
-                  </div>
-                  <p className="text-xs text-(--text-secondary) leading-relaxed">
-                    {pt.description}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-
-          <AnimatedReveal direction="up" delay={0.16}>
-            <div className="pt-2 flex items-center justify-between">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--accent) hover:underline"
-              >
-                <span>Read Full Biography & Engineering Philosophy</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </AnimatedReveal>
-        </div>
+        </motion.div>
       </div>
-    </ScrollSection>
+    </section>
   );
 }

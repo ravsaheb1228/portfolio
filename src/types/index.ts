@@ -12,13 +12,18 @@ export type ProjectCategory =
   | "E-Commerce"
   | "Healthcare"
   | "Business Intelligence"
-  | "Manufacturing";
+  | "Manufacturing"
+  | "AI / Productivity"
+  | "Energy / Forecasting"
+  | "SCADA / Monitoring"
+  | string;
 
 export interface Project {
   id: string;
   slug: string;
   title: string;
   category: ProjectCategory;
+  categoryBadge?: string;
   status: ProjectStatus;
   shortDescription: string;
   overview: string;
@@ -27,14 +32,27 @@ export interface Project {
   keyFeatures: string[];
   techStack: {
     name: string;
-    role: string;
+    role?: string;
   }[];
   architectureOverview: string;
   developmentChallenges: string[];
   myContribution: string[];
   liveUrl?: string;
   githubUrl?: string;
-  mockupType: "dashboard" | "analytics" | "kanban" | "inventory" | "workflow" | "crm" | "health" | "finance" | "ecommerce" | "manufacturing";
+  mockupType:
+    | "dashboard"
+    | "analytics"
+    | "kanban"
+    | "inventory"
+    | "workflow"
+    | "crm"
+    | "health"
+    | "finance"
+    | "ecommerce"
+    | "manufacturing"
+    | "aibuddy"
+    | "energy"
+    | "scada";
 }
 
 export interface ExperienceItem {

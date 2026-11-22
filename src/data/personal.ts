@@ -1,8 +1,8 @@
 export const personalData = {
   name: "Ravsaheb Khairnar",
   initials: "RK",
-  title: "UI/UX Designer & Software Developer",
-  avatar: "/images/profile.jpg",
+  title: "Frontend Developer",
+  avatar: "/ravsaheb-portrait.png",
   logo: "/images/rk-logo.png",
   roles: [
     "UI/UX Designer",

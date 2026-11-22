@@ -1,20 +1,52 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems } from "@/data/navigation";
 import { cn } from "@/lib/utils";
-import { FileText } from "lucide-react";
 
 export function DesktopNavigation() {
   const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState<string>("");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sections = ["about", "services", "projects", "process", "testimonials", "contact"];
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 200;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          return;
+        }
+      }
+      if (window.scrollY < 200) {
+        setActiveSection("home");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname]);
 
   return (
-    <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+    <nav className="hidden lg:flex items-center gap-1">
       {navItems.map((item) => {
-        const isActive =
-          pathname === item.href ||
-          (item.href !== "/" && pathname.startsWith(item.href));
+        const isHash = item.href.includes("#");
+        const sectionId = isHash ? item.href.split("#")[1] : "";
+        
+        let isActive = false;
+        if (pathname === "/" && isHash) {
+          isActive = activeSection === sectionId;
+        } else if (item.href === "/" && pathname === "/" && (!activeSection || activeSection === "home")) {
+          isActive = true;
+        } else if (!isHash && item.href !== "/" && pathname.startsWith(item.href)) {
+          isActive = true;
+        }
 
         const isResume = item.title === "Resume";
 
@@ -23,15 +55,12 @@ export function DesktopNavigation() {
             key={item.href}
             href={item.href}
             className={cn(
-              "px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-150 inline-flex items-center gap-1.5",
+              "px-3.5 py-1.5 text-[13px] font-medium rounded-full transition-all duration-200 cursor-pointer",
               isActive
-                ? "text-(--accent) bg-(--accent-subtle) font-semibold"
-                : isResume
-                ? "text-(--text-primary) border border-indigo-500/30 bg-indigo-500/5 hover:border-indigo-500/60 hover:bg-indigo-500/10 font-semibold"
-                : "text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-elevated)"
+                ? "bg-gradient-to-r from-[#8B00F5] to-[#A855F7] text-white shadow-[0_4px_16px_rgba(139,0,245,0.35)] font-semibold px-4.5"
+                : "text-[#45445A] hover:text-[#8B00F5] hover:bg-purple-500/10 dark:text-[#d0cddd] dark:hover:text-white dark:hover:bg-white/5"
             )}
           >
-            {isResume && <FileText className="w-3.5 h-3.5 text-(--accent)" />}
             <span>{item.title}</span>
           </Link>
         );

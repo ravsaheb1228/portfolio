@@ -5,12 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { businessSolutionsData } from "@/data/businessSolutions";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ScrollSection } from "@/components/ui/ScrollSection";
-import {
-  AnimatedReveal,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/ui/AnimatedReveal";
-import { Card } from "@/components/ui/Card";
+import { AnimatedReveal } from "@/components/ui/AnimatedReveal";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { DashboardMockup } from "@/components/projects/DashboardMockup";
@@ -19,6 +14,8 @@ import {
   CheckCircle2,
   TrendingUp,
   ArrowRight,
+  Briefcase,
+  Layers,
 } from "lucide-react";
 
 export function BusinessSolutionsSection() {
@@ -27,11 +24,11 @@ export function BusinessSolutionsSection() {
 
   return (
     <ScrollSection surface="base" prevSurface="surface" accent="emerald">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
         <SectionHeading
-          badge="Solutions"
-          title="Business Solutions"
-          subtitle="Tailored software systems engineered to streamline operations and automate workflows."
+          badge="Enterprise Architecture"
+          title="Engineered Business Solutions"
+          subtitle="Specialized software systems designed to solve concrete operational bottlenecks and automate high-volume workflows."
           className="mb-0 md:mb-0"
         />
 
@@ -42,7 +39,7 @@ export function BusinessSolutionsSection() {
             size="md"
             className="shrink-0 self-start md:self-auto gap-2"
           >
-            <span>Explore All 10 Solutions</span>
+            <span>All Solutions</span>
             <ArrowRight className="w-4 h-4" />
           </Button>
         </AnimatedReveal>
@@ -51,133 +48,131 @@ export function BusinessSolutionsSection() {
       {/* Interactive Solution Explorer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Solution Selector Sidebar */}
-        <StaggerContainer
-          staggerDelay={0.06}
-          className="lg:col-span-5 space-y-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0"
-        >
-          <div className="text-xs font-mono uppercase tracking-wider text-(--text-muted) font-semibold mb-3 px-1">
-            Select Business Domain
+        <div className="lg:col-span-5 space-y-2.5">
+          <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold mb-3 px-1 flex items-center gap-1.5">
+            <Briefcase className="w-3.5 h-3.5 text-indigo-500" />
+            <span>Select Solution Domain</span>
           </div>
-          {businessSolutionsData.slice(0, 5).map((solution, idx) => {
-            const isSelected = activeSolutionIndex === idx;
-            return (
-              <StaggerItem key={solution.id} direction="right">
+
+          <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+            {businessSolutionsData.slice(0, 6).map((sol, idx) => {
+              const isSelected = activeSolutionIndex === idx;
+              return (
                 <button
+                  key={sol.id}
                   type="button"
                   onClick={() => setActiveSolutionIndex(idx)}
-                  className={`relative w-full text-left p-4 rounded-xl border transition-colors ${
+                  className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? "border-(--accent) bg-(--bg-surface) shadow-md"
-                      : "border-(--border) bg-(--bg-elevated) hover:border-(--border-strong) hover:bg-(--bg-surface)"
+                      ? "border-indigo-500/50 bg-white/95 dark:bg-slate-800/90 shadow-md shadow-indigo-500/10 -translate-y-0.5"
+                      : "border-white/80 dark:border-white/10 bg-white/60 dark:bg-slate-900/50 hover:bg-white/90 hover:border-slate-300"
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="solution-active-bar"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-(--accent)"
-                    />
-                  )}
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono text-(--accent) font-semibold">
-                      0{idx + 1} • {solution.category}
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
+                      {sol.category}
                     </span>
-                    {isSelected && (
-                      <motion.span
-                        layoutId="solution-active-dot"
-                        className="w-2 h-2 rounded-full bg-(--accent)"
-                      />
-                    )}
+                    <span className="text-[10px] font-mono text-slate-400">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <h4 className="text-sm font-bold text-(--text-primary) mt-1">
-                    {solution.title}
+                  <h4 className="text-sm font-bold text-[#0a0f1d] dark:text-white line-clamp-1">
+                    {sol.title}
                   </h4>
-                  <p className="text-xs text-(--text-secondary) mt-1 line-clamp-1">
-                    {solution.summary}
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                    {sol.summary}
                   </p>
                 </button>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+              );
+            })}
+          </div>
+        </div>
 
-        {/* Active Solution Deep Dive Panel */}
-        <AnimatedReveal direction="left" delay={0.1} className="lg:col-span-7">
+        {/* Active Solution Showcase (Glass Card Display) */}
+        <div className="lg:col-span-7">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSolution.id}
-              initial={{ opacity: 0, y: 12, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.99 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-3xl border border-white/90 dark:border-white/10 bg-white/80 dark:bg-slate-900/75 backdrop-blur-2xl p-6 sm:p-8 shadow-[0_16px_40px_-8px_rgba(15,23,42,0.06)] overflow-hidden space-y-6"
             >
-              <Card className="p-6 sm:p-8 space-y-6 border-(--border-strong) bg-(--bg-surface)">
-                {/* Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-(--border)">
-                  <div>
-                    <Badge variant="accent" size="sm" className="mb-1">
-                      {activeSolution.category}
-                    </Badge>
-                    <h3 className="text-xl sm:text-2xl font-bold text-(--text-primary)">
-                      {activeSolution.title}
-                    </h3>
+              {/* Solution Header */}
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <Badge variant="glass" size="sm" className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
+                  {activeSolution.category}
+                </Badge>
+                <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Production Architecture Ready</span>
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a0f1d] dark:text-white">
+                  {activeSolution.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {activeSolution.summary}
+                </p>
+              </div>
+
+              {/* Dynamic Interactive Mockup Visual */}
+              <div className="p-3 bg-slate-50 dark:bg-slate-950/70 rounded-2xl border border-slate-200/60 dark:border-slate-800">
+                <DashboardMockup
+                  type={activeSolution.mockupType}
+                  title={activeSolution.title}
+                  badge="Verified Workflow"
+                />
+              </div>
+
+              {/* Key Features & Operational ROI */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div className="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-white/80 dark:border-white/10 space-y-2">
+                  <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-500" />
+                    <span>Key Features</span>
                   </div>
-                  <Button href="/contact" variant="primary" size="sm">
-                    Discuss Requirements
-                  </Button>
+                  <ul className="space-y-1.5">
+                    {activeSolution.keyFeatures.slice(0, 3).map((feat, i) => (
+                      <li key={i} className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">
+                        • {feat}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Mockup Preview */}
-                <div className="rounded-xl border border-(--border) bg-(--bg-elevated) p-3 sm:p-4">
-                  <DashboardMockup
-                    type={activeSolution.mockupType}
-                    title={`${activeSolution.title} Console`}
-                    badge="Architectural Blueprint"
-                  />
-                </div>
-
-                {/* Challenges vs Solution */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-xl border border-rose-500/20 bg-rose-500/5 space-y-2">
-                    <div className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                      <AlertCircle className="w-3.5 h-3.5" />
-                      <span>Business Challenges</span>
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-(--text-secondary)">
-                      {activeSolution.businessChallenges.map((c, i) => (
-                        <li key={i} className="flex items-start gap-1.5">
-                          <span className="text-rose-500 font-bold">•</span>
-                          <span>{c}</span>
-                        </li>
-                      ))}
-                    </ul>
+                <div className="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-white/80 dark:border-white/10 space-y-2">
+                  <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
+                    <span>Operational ROI</span>
                   </div>
-
-                  <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 space-y-2">
-                    <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5" />
-                      <span>Operational Benefits</span>
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-(--text-secondary)">
-                      {activeSolution.operationalBenefits.map((b, i) => (
-                        <li key={i} className="flex items-start gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ul className="space-y-1.5">
+                    {activeSolution.operationalBenefits.slice(0, 3).map((ben, i) => (
+                      <li key={i} className="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">
+                        ✓ {ben}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+              </div>
 
-                {/* Proposed Solution Narrative */}
-                <div className="pt-2 text-xs sm:text-sm text-(--text-secondary) leading-relaxed">
-                  <strong className="text-(--text-primary)">The Architectural Approach: </strong>
-                  {activeSolution.proposedSolution}
-                </div>
-              </Card>
+              <div className="pt-2 flex items-center justify-between">
+                <Button
+                  href={`/business-solutions`}
+                  variant="primary"
+                  size="sm"
+                  className="gap-1.5 shadow-xs"
+                >
+                  <span>Request System Blueprint</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
+              </div>
             </motion.div>
           </AnimatePresence>
-        </AnimatedReveal>
+        </div>
       </div>
     </ScrollSection>
   );

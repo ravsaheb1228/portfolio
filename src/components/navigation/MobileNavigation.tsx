@@ -1,22 +1,25 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems } from "@/data/navigation";
 import { personalData } from "@/data/personal";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { Menu, X, ArrowRight, Mail, FileText } from "lucide-react";
+import { Menu, X, ArrowUpRight, Download } from "lucide-react";
 import { Github, Linkedin, WhatsApp } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
-  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -28,163 +31,131 @@ export function MobileNavigation() {
     };
   }, [isOpen]);
 
-  return (
-    <div className="lg:hidden flex items-center gap-2">
-      <ThemeToggle />
+  // Close drawer on path change
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
+  return (
+    <div className="lg:hidden flex items-center">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center justify-center p-2 rounded-lg border border-(--border) bg-(--bg-surface) text-(--text-primary) hover:border-(--accent) hover:text-(--accent) transition-colors focus-visible:outline-2 focus-visible:outline-(--accent)"
+        className="inline-flex items-center justify-center p-2 rounded-full border border-[#E9DDFB] dark:border-purple-400/30 bg-white/90 dark:bg-purple-950/40 text-[#45445A] dark:text-slate-200 hover:text-[#8B00F5] transition-colors cursor-pointer"
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close main menu" : "Open main menu"}
       >
-        {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
       </button>
 
-      {/* Backdrop & Mobile Drawer */}
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-(--bg-base)/95 backdrop-blur-xl animate-in fade-in duration-200">
-          {/* Top Bar inside Drawer */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-(--border) bg-(--bg-surface)">
-            <Link
-              href="/"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center transition-transform hover:scale-105 active:scale-95 duration-200"
-              aria-label="Ravsaheb Khairnar - Homepage"
+      {/* Backdrop & Mobile Drawer mounted directly to body */}
+      {isOpen &&
+        mounted &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] flex flex-col bg-slate-900/40 backdrop-blur-md animate-in fade-in duration-200 pointer-events-auto"
+            onClick={() => setIsOpen(false)}
+          >
+            <div
+              className="w-full max-w-sm ml-auto h-full flex flex-col bg-white dark:bg-[#0f0a1c] border-l border-[#E9DDFB] dark:border-purple-400/20 shadow-2xl p-6 overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative h-9 w-22">
-                <Image
-                  src="/images/rk-logo.png"
-                  alt="RK Logo"
-                  fill
-                  sizes="88px"
-                  className="object-contain filter drop-shadow-sm"
-                  priority
-                />
-              </div>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="p-2 rounded-lg border border-(--border) text-(--text-secondary) hover:text-(--text-primary)"
-              aria-label="Close menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Links list */}
-          <div className="flex-1 overflow-y-auto px-6 py-6 space-y-1">
-            <div className="text-xs font-mono uppercase tracking-wider text-(--text-muted) mb-3">
-              Navigation
-            </div>
-            {navItems.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
+              {/* Top Bar inside Drawer */}
+              <div className="flex items-center justify-between pb-6 border-b border-[#E9DDFB] dark:border-purple-500/20">
+                <div className="flex items-center gap-2.5">
+                  <div className="relative h-9 w-9 rounded-full flex items-center justify-center border border-[#E9DDFB] dark:border-purple-500/50 bg-gradient-to-br from-[#8B00F5] to-[#A855F7] text-white text-xs font-extrabold italic shrink-0">
+                    <span>RK</span>
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-[#111126] dark:text-white">
+                      {personalData.name}
+                    </div>
+                    <div className="text-[10px] text-[#45445A] dark:text-purple-300">
+                      Frontend Developer
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className={cn(
-                    "flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors",
-                    isActive
-                      ? "bg-(--accent-subtle) text-(--accent) font-semibold"
-                      : "text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--bg-elevated)"
-                  )}
+                  className="p-1.5 rounded-full hover:bg-purple-50 dark:hover:bg-slate-800 text-[#45445A] dark:text-purple-200 cursor-pointer"
+                  aria-label="Close menu"
                 >
-                  <span className="flex items-center gap-2">
-                    {item.title === "Resume" && <FileText className="w-4 h-4 text-(--accent)" />}
-                    <span>{item.title}</span>
-                  </span>
-                  <ArrowRight className="w-4 h-4 opacity-50" />
-                </Link>
-              );
-            })}
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-            {/* Availability Indicator */}
-            <div className="pt-6 pb-2">
-              <div className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 flex items-center gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                <div>
-                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    {personalData.availability.status}
-                  </div>
-                  <div className="text-[11px] text-(--text-secondary)">
-                    {personalData.availability.type}
-                  </div>
+              {/* Navigation links */}
+              <div className="flex flex-col gap-1.5 py-6 flex-1">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className="px-4 py-2.5 text-sm font-medium rounded-xl text-[#45445A] dark:text-slate-300 hover:text-[#8B00F5] dark:hover:text-[#c084fc] hover:bg-[#FAF8FF] dark:hover:bg-purple-950/40 transition-colors"
+                  >
+                    {item.title}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Bottom Actions */}
+              <div className="pt-6 border-t border-[#E9DDFB] dark:border-purple-500/20 space-y-3">
+                <Link
+                  href="/#contact"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#8B00F5] to-[#A855F7] text-white text-sm font-semibold shadow-md hover:shadow-lg transition-all"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span>Let&apos;s Talk</span>
+                  <ArrowUpRight className="w-4 h-4 ml-1" />
+                </Link>
+
+                <Button
+                  href={personalData.resume.viewUrl}
+                  external
+                  variant="secondary"
+                  size="md"
+                  className="w-full justify-center"
+                >
+                  <Download className="w-4 h-4 mr-1 text-[#8B00F5]" />
+                  <span>Resume (PDF)</span>
+                </Button>
+
+                {/* Social icons */}
+                <div className="flex items-center justify-center gap-3 pt-2">
+                  <a
+                    href={personalData.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full border border-[#E9DDFB] dark:border-slate-700 bg-[#FAF8FF] dark:bg-slate-800 text-[#45445A] dark:text-slate-300 hover:text-[#8B00F5]"
+                    aria-label="GitHub"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={personalData.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full border border-[#E9DDFB] dark:border-slate-700 bg-[#FAF8FF] dark:bg-slate-800 text-[#45445A] dark:text-slate-300 hover:text-[#8B00F5]"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={personalData.socials.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-full border border-[#E9DDFB] dark:border-slate-700 bg-[#FAF8FF] dark:bg-slate-800 text-emerald-600"
+                    aria-label="WhatsApp"
+                  >
+                    <WhatsApp className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Bottom Actions inside Drawer */}
-          <div className="p-6 border-t border-(--border) bg-(--bg-surface) space-y-3">
-            <Button
-              href={personalData.contact.whatsapp}
-              external
-              variant="primary"
-              size="lg"
-              className="w-full shadow-lg bg-emerald-600 hover:bg-emerald-500 gap-2"
-              onClick={() => setIsOpen(false)}
-            >
-              <WhatsApp className="w-4 h-4" />
-              <span>Chat on WhatsApp (+91 85912 81388)</span>
-            </Button>
-
-            <Button
-              href="/contact"
-              variant="secondary"
-              size="md"
-              className="w-full"
-              onClick={() => setIsOpen(false)}
-            >
-              Discuss Your Project
-            </Button>
-
-            <div className="flex items-center justify-center gap-3.5 pt-2">
-              <a
-                href={personalData.socials.github}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-3d w-11 h-11 rounded-xl border border-slate-200/80 dark:border-slate-700/60 bg-linear-to-b from-white via-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-slate-800 dark:text-slate-100 group"
-                aria-label="GitHub Profile"
-              >
-                <Github className="w-5 h-5 transition-transform group-hover:scale-110" />
-              </a>
-              <a
-                href={personalData.socials.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-3d w-11 h-11 rounded-xl border border-blue-200/80 dark:border-blue-900/40 bg-linear-to-b from-white via-blue-50/40 to-blue-50/80 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-[#0A66C2] group"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin className="w-5 h-5 transition-transform group-hover:scale-110" />
-              </a>
-              <a
-                href={personalData.socials.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-3d w-11 h-11 rounded-xl border border-emerald-200/80 dark:border-emerald-900/40 bg-linear-to-b from-white via-emerald-50/40 to-emerald-50/80 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-[#25D366] group"
-                aria-label="WhatsApp Chat"
-              >
-                <WhatsApp className="w-5 h-5 transition-transform group-hover:scale-110" />
-              </a>
-              <a
-                href={personalData.socials.email}
-                className="btn-3d w-11 h-11 rounded-xl border border-indigo-200/80 dark:border-indigo-900/40 bg-linear-to-b from-white via-indigo-50/40 to-indigo-50/80 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center text-indigo-500 group"
-                aria-label="Send direct email"
-              >
-                <Mail className="w-5 h-5 transition-transform group-hover:scale-110" />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

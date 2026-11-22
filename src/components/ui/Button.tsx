@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "gradient";
+  variant?: "primary" | "accent" | "secondary" | "outline" | "ghost" | "glass";
   size?: "sm" | "md" | "lg";
   href?: string;
   external?: boolean;
@@ -24,25 +24,27 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-all duration-200 rounded-xl focus-visible:outline-2 focus-visible:outline-(--accent) disabled:opacity-50 disabled:pointer-events-none select-none";
+      "inline-flex items-center justify-center font-medium transition-all duration-200 rounded-full focus-visible:outline-2 focus-visible:outline-(--accent) disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer";
 
     const sizeStyles = {
-      sm: "text-xs px-3.5 py-2 gap-1.5 rounded-lg",
-      md: "text-sm px-5 py-2.5 gap-2 rounded-xl font-medium",
-      lg: "text-base px-6 py-3.5 gap-2.5 rounded-2xl font-semibold",
+      sm: "text-xs px-4 py-2 gap-1.5",
+      md: "text-sm px-5 py-2.5 gap-2 font-medium",
+      lg: "text-sm sm:text-base px-6 py-3 gap-2.5 font-semibold",
     };
 
     const variantStyles = {
       primary:
-        "bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/40 hover:scale-[1.01] active:scale-[0.98]",
-      gradient:
-        "bg-linear-to-r from-indigo-500 via-purple-600 to-pink-500 text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 hover:scale-[1.01] active:scale-[0.98]",
+        "bg-gradient-to-r from-[#8B00F5] to-[#A855F7] hover:from-[#7900d6] hover:to-[#9333ea] text-white shadow-md shadow-purple-500/20 hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98]",
+      accent:
+        "bg-gradient-to-r from-[#8B00F5] to-[#A855F7] hover:from-[#7900d6] hover:to-[#9333ea] text-white shadow-md shadow-purple-500/25 hover:shadow-lg active:scale-[0.98]",
       secondary:
-        "bg-(--bg-elevated) text-(--text-primary) hover:bg-(--border) border border-(--border) hover:border-(--border-strong) active:scale-[0.99]",
+        "bg-white hover:bg-[#FAF8FF] text-[#111126] border border-[#E9DDFB] hover:border-[#8B00F5]/50 shadow-xs dark:bg-slate-800/80 dark:text-white dark:border-purple-400/20 active:scale-[0.99]",
+      glass:
+        "bg-white/80 dark:bg-purple-950/40 backdrop-blur-xl text-(--text-primary) border border-[#E9DDFB] dark:border-purple-400/20 shadow-xs hover:border-[#8B00F5]/40 active:scale-[0.99]",
       outline:
-        "bg-(--bg-surface) text-(--text-primary) border border-(--border-strong) hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-(--accent-subtle) active:scale-[0.99] shadow-xs",
+        "bg-transparent text-(--text-primary) border border-[#E9DDFB] hover:border-[#8B00F5] hover:text-[#8B00F5] dark:border-purple-500/30 dark:hover:border-purple-400 dark:hover:text-purple-300 active:scale-[0.99]",
       ghost:
-        "bg-transparent text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--accent-subtle)",
+        "bg-transparent text-(--text-secondary) hover:text-[#8B00F5] hover:bg-purple-50/60 dark:hover:bg-purple-950/40",
     };
 
     const combinedClassName = cn(

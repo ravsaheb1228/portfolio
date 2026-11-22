@@ -31,8 +31,8 @@ const ACCENT_AURA_CLASSES: Record<AccentGlow, string> = {
 };
 
 const SURFACE_BG: Record<SurfaceType, string> = {
-  base: "bg-(--bg-base)",
-  surface: "bg-(--bg-surface)",
+  base: "bg-transparent",
+  surface: "bg-white/40 dark:bg-slate-900/30 backdrop-blur-xs",
 };
 
 export function ScrollSection({

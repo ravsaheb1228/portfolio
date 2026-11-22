@@ -21,7 +21,7 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        "w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20",
+        "w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20",
         widthStyles[width],
         className
       )}

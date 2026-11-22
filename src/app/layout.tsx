@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -8,14 +8,11 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -69,14 +66,22 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} min-h-screen flex flex-col font-sans antialiased bg-(--bg-base) text-(--text-primary)`}
+        className={`${plusJakartaSans.variable} min-h-screen flex flex-col font-sans antialiased bg-(--bg-base) text-(--text-primary) relative selection:bg-purple-500/20 selection:text-purple-700 dark:selection:text-purple-300`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange={false}
         >
+          {/* Ambient ethereal purple atmospheric glows */}
+          <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+            <div className="ambient-glow-sphere top-[-5%] left-[10%] w-[650px] h-[650px] bg-purple-300/35 dark:bg-purple-600/12" />
+            <div className="ambient-glow-sphere top-[35%] right-[5%] w-[600px] h-[600px] bg-violet-200/30 dark:bg-violet-600/12" />
+            <div className="ambient-glow-sphere top-[65%] left-[5%] w-[650px] h-[650px] bg-purple-200/30 dark:bg-purple-700/12" />
+            <div className="ambient-glow-sphere bottom-[-5%] right-[10%] w-[550px] h-[550px] bg-fuchsia-200/25 dark:bg-fuchsia-700/12" />
+          </div>
+
           <MotionProvider>
             <ScrollProgressBar />
             <Navbar />
